@@ -28,7 +28,7 @@ export function Contact() {
   return <section className="info-page contact-page"><div className="info-wrap"><p className="info-kicker">CONTACTO</p><div className="contact-layout">
     <div className="contact-intro"><h1>Hablemos de<br/>tu <span>próximo auto</span></h1><p>Estamos para asesorarte, resolver tus dudas y ayudarte a encontrar el vehículo ideal.</p>
       <div className="contact-items">
-        <div className="contact-row contact-dark"><MessageCircle aria-hidden="true"/><div><strong>Escribinos por WhatsApp</strong><small>Número pendiente de confirmación.</small></div></div>
+        <a className="contact-row contact-dark" href="https://wa.me/5493364634918" target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true"/><div><strong>Escribinos por WhatsApp</strong><small>+54 9 336 463 4918</small></div><span className="contact-arrow"><ArrowRight aria-hidden="true"/></span></a>
         <a className="contact-row" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer"><Camera aria-hidden="true"/><div><strong>Seguinos en Instagram</strong><small>Novedades, ingresos y oportunidades.</small></div><span className="contact-arrow"><ArrowRight/></span></a>
         <a className="contact-row" href="mailto:laesquinaautomotores@gmail.com"><Mail aria-hidden="true"/><div><strong>Envianos un correo</strong><small>laesquinaautomotores@gmail.com</small></div><span className="contact-arrow"><ArrowRight/></span></a>
         <div className="contact-row contact-hours"><Clock3 aria-hidden="true"/><div><strong>Horarios de atención</strong><small>Lun a vie: 09:00 a 13:00 y 17:00 a 20:00 h<br/>Sáb: 09:00 a 13:00 h</small></div></div>
