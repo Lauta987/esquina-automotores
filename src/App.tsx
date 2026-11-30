@@ -18,7 +18,7 @@ function App() {
       <header className="header">
         <nav className="navbar" aria-label="Navegación principal">
           <a className="brand" href="#inicio" aria-label="La Esquina Automotores, inicio" onClick={() => setMenuOpen(false)}>
-            <span>LAESQUINA</span><small>AUTOMOTORES</small>
+            <img src="/logo-la-esquina.webp" alt="" width="1885" height="289" />
           </a>
           <div className={`nav-links ${menuOpen ? 'is-open' : ''}`} id="menu-principal">
             {links.map((link, index) => (
