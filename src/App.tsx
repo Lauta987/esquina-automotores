@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Catalog, VehicleDetail } from './Catalog'
 import { Services, Contact } from './InfoPages'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { ArrowRight, Menu, MessageCircle, X } from 'lucide-react'
 import './App.css'
 
 const links = [
@@ -77,6 +77,9 @@ function App() {
         <div id="contacto"><Contact /></div></>}
 
       </main>
+      <a className="floating-contact" href="#contacto" aria-label="Ir a contacto" title="Contactanos">
+        <MessageCircle aria-hidden="true" size={27} />
+      </a>
     </div>
   )
 }

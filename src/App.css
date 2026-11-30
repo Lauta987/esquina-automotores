@@ -11,3 +11,5 @@
 #catalogo .catalog-page,#servicios .info-page,#contacto .info-page{padding-top:75px}
 #catalogo .catalog-page:before,#servicios .info-page:before,#contacto .info-page:before{top:0}
 @media(max-width:760px){#catalogo .catalog-page,#servicios .info-page,#contacto .info-page{padding-top:55px}}
+
+.floating-contact{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:20;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#ffdc00;color:#101010;border:2px solid #101010;box-shadow:0 5px 18px #0005;transition:transform .2s,background .2s}.floating-contact:hover{transform:translateY(-3px);background:#fff000}@media(max-width:760px){.floating-contact{width:54px;height:54px;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}}
