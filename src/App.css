@@ -52,3 +52,6 @@
 /* El fondo cubre todo el inicio sin márgenes visibles. */
 .hero{padding-top:0;background-origin:border-box,border-box;background-size:100% 100%,cover;background-position:center,center center}
 @media(max-width:760px){.hero{padding-top:0;background-size:100% 100%,cover;background-position:center,68% center}}
+
+/* En celulares, mantener el espacio del hero y centrar solo el título. */
+@media(max-width:760px){.hero-description{visibility:hidden}.hero h1{text-align:center}}
