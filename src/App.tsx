@@ -77,7 +77,7 @@ function App() {
         <div id="contacto"><Contact /></div></>}
 
       </main>
-      <a className="floating-contact" href="#contacto" aria-label="Ir a contacto" title="Contactanos">
+      <a className="floating-contact" href="https://wa.me/5493364634918" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp" title="Escribinos por WhatsApp">
         <MessageCircle aria-hidden="true" size={27} />
       </a>
     </div>
