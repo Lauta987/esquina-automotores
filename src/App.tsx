@@ -1,121 +1,51 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { ArrowRight, Menu, X } from 'lucide-react'
 import './App.css'
 
+const links = [
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'Catálogo', href: '#catalogo' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Contacto', href: '#contacto' },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <div className="site" id="inicio">
+      <a className="skip-link" href="#contenido">Ir al contenido</a>
+      <header className="header">
+        <nav className="navbar" aria-label="Navegación principal">
+          <a className="brand" href="#inicio" aria-label="La Esquina Automotores, inicio" onClick={() => setMenuOpen(false)}>
+            <span>LAESQUINA</span><small>AUTOMOTORES</small>
+          </a>
+          <div className={`nav-links ${menuOpen ? 'is-open' : ''}`} id="menu-principal">
+            {links.map((link, index) => (
+              <a key={link.label} href={link.href} className={index === 0 ? 'active' : ''} onClick={() => setMenuOpen(false)}>{link.label}</a>
+            ))}
+            <a className="mobile-contact" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Contactar por Instagram</a>
+          </div>
+          <a className="header-contact" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Contactar por Instagram</a>
+          <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="menu-principal" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </nav>
+      </header>
+      <main id="contenido">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-content">
+            <p className="eyebrow">COMPRA <span>·</span> VENTA</p>
+            <h1 id="hero-title">El auto que buscás,<br />encontralo en <br /><em>La Esquina.</em></h1>
+            <p className="hero-description">Amplia selección de vehículos y asesoramiento personalizado para encontrar tu próximo auto.</p>
+            <a className="primary-button" href="#catalogo">VER CATÁLOGO <ArrowRight size={22} aria-hidden="true" /></a>
+          </div>
+        </section>
+        <section className="coming" id="catalogo"><p>PRÓXIMAMENTE</p><h2>Catálogo de vehículos</h2><span>Estamos preparando nuestro catálogo.</span></section>
+        <section className="coming" id="servicios"><p>PRÓXIMAMENTE</p><h2>Nuestros servicios</h2><span>Pronto vas a conocer todas nuestras opciones.</span></section>
+        <section className="coming" id="contacto"><p>CONTACTO</p><h2>Hablemos de tu próximo auto</h2><a href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Seguinos en Instagram</a></section>
+      </main>
+    </div>
   )
 }
 
