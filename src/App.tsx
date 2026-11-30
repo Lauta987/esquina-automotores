@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Catalog, VehicleDetail } from './Catalog'
+import { Services, Contact } from './InfoPages'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import './App.css'
 
@@ -30,7 +31,7 @@ function App() {
           </a>
           <div className={`nav-links ${menuOpen ? 'is-open' : ''}`} id="menu-principal">
             {links.map((link, index) => (
-              <a key={link.label} href={link.href} className={(index === 0 && (!hash || hash === '#inicio')) || (index === 1 && catalogActive) ? 'active' : ''} onClick={() => setMenuOpen(false)}>{link.label}</a>
+              <a key={link.label} href={link.href} className={(index === 0 && (!hash || hash === '#inicio')) || (index === 1 && catalogActive) || (index === 2 && hash === '#servicios') || (index === 3 && hash === '#contacto') ? 'active' : ''} onClick={() => setMenuOpen(false)}>{link.label}</a>
             ))}
             <a className="mobile-contact" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Contactar por Instagram</a>
           </div>
@@ -41,7 +42,7 @@ function App() {
         </nav>
       </header>
       <main id="contenido">
-        {catalogActive ? (hash.startsWith('#vehiculo/') ? <VehicleDetail id={hash.split('/')[1]} /> : <Catalog />) : <><section className="hero" aria-labelledby="hero-title">
+        {catalogActive ? (hash.startsWith('#vehiculo/') ? <VehicleDetail id={hash.split('/')[1]} /> : <Catalog />) : hash === '#servicios' ? <Services /> : hash === '#contacto' ? <Contact /> : <section className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
             <p className="eyebrow">COMPRA <span>·</span> VENTA</p>
             <h1 id="hero-title">El auto que buscás,<br />encontralo en <br /><em>La Esquina.</em></h1>
@@ -49,8 +50,7 @@ function App() {
             <a className="primary-button" href="#catalogo">VER CATÁLOGO <ArrowRight size={22} aria-hidden="true" /></a>
           </div>
         </section>
-        <section className="coming" id="servicios"><p>PRÓXIMAMENTE</p><h2>Nuestros servicios</h2><span>Pronto vas a conocer todas nuestras opciones.</span></section>
-        <section className="coming" id="contacto"><p>CONTACTO</p><h2>Hablemos de tu próximo auto</h2><a href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Seguinos en Instagram</a></section></>}
+        }
       </main>
     </div>
   )
