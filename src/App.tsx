@@ -14,12 +14,34 @@ const links = [
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [hash, setHash] = useState(window.location.hash)
+  const [activeSection, setActiveSection] = useState('inicio')
+  const detailActive = hash.startsWith('#vehiculo/')
   useEffect(() => {
-    const onHashChange = () => { setHash(window.location.hash); window.scrollTo(0, 0) }
+    const onHashChange = () => setHash(window.location.hash)
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
-  const catalogActive = hash === '#catalogo' || hash.startsWith('#vehiculo/')
+  useEffect(() => {
+    if (detailActive) { window.scrollTo(0, 0); return }
+    const section = hash.slice(1)
+    if (['inicio', 'catalogo', 'servicios', 'contacto'].includes(section)) {
+      requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView())
+    }
+  }, [hash, detailActive])
+  useEffect(() => {
+    if (detailActive) return
+    const onScroll = () => {
+      const sections = ['inicio', 'catalogo', 'servicios', 'contacto']
+      const current = sections.filter(id => {
+        const el = document.getElementById(id)
+        return el && el.getBoundingClientRect().top <= window.innerHeight * 0.4
+      }).pop()
+      if (current) setActiveSection(current)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [detailActive])
 
   return (
     <div className="site" id="inicio">
@@ -30,8 +52,8 @@ function App() {
             <img src="/logo-la-esquina.webp" alt="" width="1885" height="289" />
           </a>
           <div className={`nav-links ${menuOpen ? 'is-open' : ''}`} id="menu-principal">
-            {links.map((link, index) => (
-              <a key={link.label} href={link.href} className={(index === 0 && (!hash || hash === '#inicio')) || (index === 1 && catalogActive) || (index === 2 && hash === '#servicios') || (index === 3 && hash === '#contacto') ? 'active' : ''} onClick={() => setMenuOpen(false)}>{link.label}</a>
+            {links.map((link) => (
+              <a key={link.label} href={link.href} className={(detailActive ? link.href === '#catalogo' : link.href === `#${activeSection}`) ? 'active' : ''} onClick={() => setMenuOpen(false)}>{link.label}</a>
             ))}
             <a className="mobile-contact" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Contactar por Instagram</a>
           </div>
@@ -42,7 +64,7 @@ function App() {
         </nav>
       </header>
       <main id="contenido">
-        {catalogActive ? (hash.startsWith('#vehiculo/') ? <VehicleDetail id={hash.split('/')[1]} /> : <Catalog />) : hash === '#servicios' ? <Services /> : hash === '#contacto' ? <Contact /> : <section className="hero" aria-labelledby="hero-title">
+        {detailActive ? <VehicleDetail id={hash.split('/')[1]} /> : <><section className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
             <p className="eyebrow">COMPRA <span>·</span> VENTA</p>
             <h1 id="hero-title">El auto que buscás,<br />encontralo en <br /><em>La Esquina.</em></h1>
@@ -50,7 +72,10 @@ function App() {
             <a className="primary-button" href="#catalogo">VER CATÁLOGO <ArrowRight size={22} aria-hidden="true" /></a>
           </div>
         </section>
-        }
+        <div id="catalogo"><Catalog /></div>
+        <div id="servicios"><Services /></div>
+        <div id="contacto"><Contact /></div></>}
+
       </main>
     </div>
   )

@@ -6,3 +6,8 @@
 
 /* Logotipo original con proporciones preservadas */
 .brand{display:flex;align-items:center;justify-content:center;transform:none;flex:none}.brand img{display:block;width:clamp(180px,20vw,320px);height:auto}.brand span,.brand small{display:none}@media(max-width:1000px){.brand img{width:clamp(160px,19vw,220px)}}@media(max-width:760px){.brand img{width:min(210px,55vw)}}
+
+/* Secciones consecutivas en la página principal */
+#catalogo .catalog-page,#servicios .info-page,#contacto .info-page{padding-top:75px}
+#catalogo .catalog-page:before,#servicios .info-page:before,#contacto .info-page:before{top:0}
+@media(max-width:760px){#catalogo .catalog-page,#servicios .info-page,#contacto .info-page{padding-top:55px}}
