@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Catalog, VehicleDetail } from './Catalog'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import './App.css'
 
@@ -11,6 +12,13 @@ const links = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => {
+    const onHashChange = () => { setHash(window.location.hash); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+  const catalogActive = hash === '#catalogo' || hash.startsWith('#vehiculo/')
 
   return (
     <div className="site" id="inicio">
@@ -22,7 +30,7 @@ function App() {
           </a>
           <div className={`nav-links ${menuOpen ? 'is-open' : ''}`} id="menu-principal">
             {links.map((link, index) => (
-              <a key={link.label} href={link.href} className={index === 0 ? 'active' : ''} onClick={() => setMenuOpen(false)}>{link.label}</a>
+              <a key={link.label} href={link.href} className={(index === 0 && (!hash || hash === '#inicio')) || (index === 1 && catalogActive) ? 'active' : ''} onClick={() => setMenuOpen(false)}>{link.label}</a>
             ))}
             <a className="mobile-contact" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Contactar por Instagram</a>
           </div>
@@ -33,7 +41,7 @@ function App() {
         </nav>
       </header>
       <main id="contenido">
-        <section className="hero" aria-labelledby="hero-title">
+        {catalogActive ? (hash.startsWith('#vehiculo/') ? <VehicleDetail id={hash.split('/')[1]} /> : <Catalog />) : <><section className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
             <p className="eyebrow">COMPRA <span>·</span> VENTA</p>
             <h1 id="hero-title">El auto que buscás,<br />encontralo en <br /><em>La Esquina.</em></h1>
@@ -41,9 +49,8 @@ function App() {
             <a className="primary-button" href="#catalogo">VER CATÁLOGO <ArrowRight size={22} aria-hidden="true" /></a>
           </div>
         </section>
-        <section className="coming" id="catalogo"><p>PRÓXIMAMENTE</p><h2>Catálogo de vehículos</h2><span>Estamos preparando nuestro catálogo.</span></section>
         <section className="coming" id="servicios"><p>PRÓXIMAMENTE</p><h2>Nuestros servicios</h2><span>Pronto vas a conocer todas nuestras opciones.</span></section>
-        <section className="coming" id="contacto"><p>CONTACTO</p><h2>Hablemos de tu próximo auto</h2><a href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Seguinos en Instagram</a></section>
+        <section className="coming" id="contacto"><p>CONTACTO</p><h2>Hablemos de tu próximo auto</h2><a href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Seguinos en Instagram</a></section></>}
       </main>
     </div>
   )
