@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowRight, CarFront, CircleDollarSign, RefreshCw, ShieldCheck, Camera, Clock3, MapPin, MessageCircle, Send } from 'lucide-react'
+import { ArrowRight, CarFront, CircleDollarSign, RefreshCw, ShieldCheck, Camera, Clock3, MapPin, MessageCircle } from 'lucide-react'
 import './InfoPages.css'
 
 const services = [
@@ -21,9 +21,8 @@ export function Contact() {
   const [message,setMessage]=useState('')
   function handleSubmit(e:FormEvent<HTMLFormElement>){
     e.preventDefault()
-    const subject=encodeURIComponent('Consulta desde la web de La Esquina Automotores')
-    const body=encodeURIComponent(`Nombre: ${name}\nTeléfono: ${phone}\nCorreo: ${email}\n\nConsulta:\n${message}`)
-    window.location.href=`mailto:laesquinaautomotores@gmail.com?subject=${subject}&body=${body}`
+    const text=encodeURIComponent(`Hola, quiero hacer una consulta desde la web de La Esquina Automotores.\n\nNombre: ${name}\nTeléfono: ${phone}\nCorreo: ${email}\n\nConsulta:\n${message}`)
+    window.location.href=`https://wa.me/5493364634918?text=${text}`
   }
   return <section className="info-page contact-page"><div className="info-wrap"><p className="info-kicker">CONTACTO</p><div className="contact-layout">
     <div className="contact-intro"><h1>Hablemos de<br/>tu <span>próximo auto</span></h1><p>Estamos para asesorarte, resolver tus dudas y ayudarte a encontrar el vehículo ideal.</p>
@@ -34,11 +33,11 @@ export function Contact() {
         <div className="contact-row"><MapPin aria-hidden="true"/><div><strong>Nuestra dirección</strong><small>Av. Savio 1325, San Nicolás</small></div></div>
       </div>
     </div>
-    <form className="contact-form" onSubmit={handleSubmit}><h2>Envianos tu consulta</h2><p>Completá el formulario y prepará tu consulta por correo.</p><div className="form-grid">
+    <form className="contact-form" onSubmit={handleSubmit}><h2>Envianos tu consulta</h2><p>Completá el formulario y enviá tu consulta por WhatsApp.</p><div className="form-grid">
       <label><span>Nombre y apellido</span><input required autoComplete="name" placeholder="Nombre y apellido" value={name} onChange={e=>setName(e.target.value)}/></label>
       <label><span>Teléfono</span><input required type="tel" autoComplete="tel" placeholder="Teléfono" value={phone} onChange={e=>setPhone(e.target.value)}/></label>
       <label className="form-full"><span>Correo electrónico</span><input required type="email" autoComplete="email" placeholder="Correo electrónico" value={email} onChange={e=>setEmail(e.target.value)}/></label>
       <label className="form-full"><span>Tu consulta</span><textarea required rows={5} placeholder="Tu consulta..." value={message} onChange={e=>setMessage(e.target.value)}/></label>
-    </div><button type="submit"><Send size={21}/> Preparar correo</button><small>Se abrirá tu aplicación de correo para revisar y enviar el mensaje.</small></form>
+    </div><button type="submit"><MessageCircle size={21}/> Enviar por WhatsApp</button></form>
   </div></div></section>
 }
