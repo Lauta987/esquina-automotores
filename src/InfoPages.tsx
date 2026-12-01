@@ -32,7 +32,7 @@ export function Contact() {
         <a className="contact-row" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer"><Camera aria-hidden="true"/><div><strong>Seguinos en Instagram</strong><small>Novedades, ingresos y oportunidades.</small></div><span className="contact-arrow"><ArrowRight/></span></a>
         <div className="contact-row contact-hours"><Clock3 aria-hidden="true"/><div><strong>Horarios de atención</strong><small>Lun a vie: 09:00 a 13:00 y 17:00 a 20:00 h<br/>Sáb: 09:00 a 13:00 h</small></div></div>
         <div className="contact-row"><MapPin aria-hidden="true"/><div><strong>Nuestra dirección</strong><small>Av. Savio 1325, San Nicolás</small></div></div>
-      </div><p className="contact-disclaimer">Dirección, horarios y correo según la referencia; pendientes de confirmación.</p>
+      </div>
     </div>
     <form className="contact-form" onSubmit={handleSubmit}><h2>Envianos tu consulta</h2><p>Completá el formulario y prepará tu consulta por correo.</p><div className="form-grid">
       <label><span>Nombre y apellido</span><input required autoComplete="name" placeholder="Nombre y apellido" value={name} onChange={e=>setName(e.target.value)}/></label>
