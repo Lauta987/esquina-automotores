@@ -95,3 +95,18 @@
   }
   .hero h1 em { font-size: 1.08em; }
 }
+
+/* El título conserva el mismo estilo también en computadora. */
+@media (min-width:761px) {
+  .hero h1 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    -webkit-text-stroke: 1px #000;
+    paint-order: stroke fill;
+  }
+  .hero h1 em { font-size: 1.08em; }
+}
