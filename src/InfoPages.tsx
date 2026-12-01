@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowRight, CarFront, CircleDollarSign, RefreshCw, ShieldCheck, Camera, Mail, Clock3, MapPin, MessageCircle, Send } from 'lucide-react'
+import { ArrowRight, CarFront, CircleDollarSign, RefreshCw, ShieldCheck, Camera, Clock3, MapPin, MessageCircle, Send } from 'lucide-react'
 import './InfoPages.css'
 
 const services = [
@@ -30,7 +30,6 @@ export function Contact() {
       <div className="contact-items">
         <a className="contact-row contact-dark" href="https://wa.me/5493364634918" target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true"/><div><strong>Escribinos por WhatsApp</strong><small>+54 9 336 463 4918</small></div><span className="contact-arrow"><ArrowRight aria-hidden="true"/></span></a>
         <a className="contact-row" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer"><Camera aria-hidden="true"/><div><strong>Seguinos en Instagram</strong><small>Novedades, ingresos y oportunidades.</small></div><span className="contact-arrow"><ArrowRight/></span></a>
-        <a className="contact-row" href="mailto:laesquinaautomotores@gmail.com"><Mail aria-hidden="true"/><div><strong>Envianos un correo</strong><small>laesquinaautomotores@gmail.com</small></div><span className="contact-arrow"><ArrowRight/></span></a>
         <div className="contact-row contact-hours"><Clock3 aria-hidden="true"/><div><strong>Horarios de atención</strong><small>Lun a vie: 09:00 a 13:00 y 17:00 a 20:00 h<br/>Sáb: 09:00 a 13:00 h</small></div></div>
         <div className="contact-row"><MapPin aria-hidden="true"/><div><strong>Nuestra dirección</strong><small>Av. Savio 1325, San Nicolás</small></div></div>
       </div><p className="contact-disclaimer">Dirección, horarios y correo según la referencia; pendientes de confirmación.</p>
