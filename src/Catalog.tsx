@@ -29,7 +29,6 @@ export function Catalog() {
   return <section className="catalog-page" aria-labelledby="catalog-title">
     <div className="catalog-wrap">
       <div className="catalog-heading"><div><p>NUESTROS VEHÍCULOS</p><h1 id="catalog-title">Catálogo de vehículos</h1><span>Encontrá el auto que se adapta a tus necesidades.</span></div></div>
-      <p className="demo-note">Vehículos e imágenes de ejemplo. Información sujeta a confirmación.</p>
       <button className="filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="catalog-filters" onClick={()=>setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={20}/> {filtersOpen?'Ocultar filtros':'Filtrar vehículos'}</button>
       <div className="catalog-layout">
         <aside className={`filter-panel ${filtersOpen?'filter-open':''}`} id="catalog-filters">
@@ -44,7 +43,7 @@ export function Catalog() {
         </aside>
         <div className="catalog-results"><div className="results-bar"><strong aria-live="polite">{results.length} {results.length===1?'vehículo encontrado':'vehículos encontrados'}</strong><label>Ordenar por: <select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Más recientes</option><option value="oldest">Más antiguos</option></select></label></div>
           {results.length ? <div className="vehicle-grid">{results.map(v=><article className="vehicle-card" key={v.id}>
-            <img src={imageFor(v.id)} alt={`Imagen ilustrativa de ${v.name}`} loading="lazy" width="288" height="135"/>
+            <img src={imageFor(v.id)} alt={`Vehículo ${v.name}`} loading="lazy" width="288" height="135"/>
             <div className="vehicle-body"><h3>{v.name}</h3><div className="vehicle-specs"><span><CalendarDays size={15}/>{v.year}</span><span><Gauge size={15}/>{km(v.mileage)}</span><span><Fuel size={15}/>{v.fuel}</span></div><a className="details-link" href={`#vehiculo/${v.id}`}>Ver detalles <ArrowRight size={16}/></a></div>
           </article>)}</div> : <div className="empty-results"><h2>No encontramos vehículos</h2><p>Probá con otros filtros para ver más opciones.</p><button type="button" onClick={()=>{setDraft(empty);setFilters(empty)}}>Limpiar filtros</button></div>}
         </div>
@@ -55,5 +54,5 @@ export function Catalog() {
 export function VehicleDetail({id}:{id:string}) {
   const vehicle=vehicles.find(v=>String(v.id)===id)
   if(!vehicle) return <section className="detail-page"><h1>Vehículo no encontrado</h1><a className="back-link" href="#catalogo">Volver al catálogo</a></section>
-  return <section className="detail-page"><div className="detail-wrap"><a className="back-link" href="#catalogo"><ArrowLeft size={18}/> Volver al catálogo</a><div className="detail-grid"><div><img className="detail-image" src={imageFor(vehicle.id)} alt={`Imagen ilustrativa de ${vehicle.name}`}/><p className="detail-note">Imagen ilustrativa. La galería se completará con las fotos reales.</p></div><div className="detail-info"><p className="detail-kicker">VEHÍCULO DE EJEMPLO</p><h1>{vehicle.name}</h1><p>Consultanos por disponibilidad y características.</p><dl><div><dt>Año</dt><dd>{vehicle.year}</dd></div><div><dt>Kilometraje</dt><dd>{km(vehicle.mileage)}</dd></div><div><dt>Combustible</dt><dd>{vehicle.fuel}</dd></div><div><dt>Condición</dt><dd>{vehicle.type}</dd></div></dl><a className="detail-contact" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Consultar por Instagram</a></div></div></div></section>
+  return <section className="detail-page"><div className="detail-wrap"><a className="back-link" href="#catalogo"><ArrowLeft size={18}/> Volver al catálogo</a><div className="detail-grid"><div><img className="detail-image" src={imageFor(vehicle.id)} alt={`Vehículo ${vehicle.name}`}/></div><div className="detail-info"><p className="detail-kicker">DETALLE DEL VEHÍCULO</p><h1>{vehicle.name}</h1><p>Consultanos por disponibilidad y características.</p><dl><div><dt>Año</dt><dd>{vehicle.year}</dd></div><div><dt>Kilometraje</dt><dd>{km(vehicle.mileage)}</dd></div><div><dt>Combustible</dt><dd>{vehicle.fuel}</dd></div><div><dt>Condición</dt><dd>{vehicle.type}</dd></div></dl><a className="detail-contact" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Consultar por Instagram</a></div></div></div></section>
 }
