@@ -73,7 +73,7 @@
     flex-direction:column;
     align-items:center;
     text-align:center;
-    padding:clamp(108px,14svh,150px) 18px clamp(65px,9svh,90px);
+    padding:clamp(380px,70svh,560px) 18px clamp(28px,4svh,40px);
   }
   .hero-description { display:none; }
   .hero h1 { text-align:center; }
