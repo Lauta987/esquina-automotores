@@ -1,20 +1,18 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, CalendarDays, Fuel, Gauge, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, CarFront, Fuel, Gauge, SlidersHorizontal } from 'lucide-react'
 import './Catalog.css'
 
-type Vehicle = { id: number; brand: string; name: string; year: number; mileage: number; type: '0 km' | 'Usado'; fuel: string }
+type Vehicle = { id: number; brand: string; name: string; year: number; price: number; mileage: number | null; type: 'Usado'; fuel: string }
 const vehicles: Vehicle[] = [
-  {id:1,brand:'Nissan',name:'Nissan Sentra Advance CVT',year:2021,mileage:39000,type:'Usado',fuel:'Nafta'},
-  {id:2,brand:'Ford',name:'Ford Maverick XLT',year:2026,mileage:0,type:'0 km',fuel:'Nafta'},
-  {id:3,brand:'Jeep',name:'Jeep Renegade 1.3T Sport',year:2026,mileage:0,type:'0 km',fuel:'Nafta'},
-  {id:4,brand:'Ford',name:'Ford Fiesta Kinetic Design',year:2018,mileage:68000,type:'Usado',fuel:'Nafta'},
-  {id:5,brand:'Volkswagen',name:'Volkswagen Taos Comfortline',year:2025,mileage:0,type:'0 km',fuel:'Nafta'},
-  {id:6,brand:'Toyota',name:'Toyota Corolla XEi CVT',year:2025,mileage:0,type:'0 km',fuel:'Nafta'},
-  {id:7,brand:'Chevrolet',name:'Chevrolet Tracker LTZ',year:2025,mileage:0,type:'0 km',fuel:'Nafta'},
-  {id:8,brand:'Renault',name:'Renault Duster Iconic 1.3T',year:2022,mileage:58000,type:'Usado',fuel:'Nafta'},
+  {id:1,brand:'Citroën',name:'Citroën C3 Picasso',year:2014,price:12300000,mileage:null,type:'Usado',fuel:'A confirmar'},
+  {id:2,brand:'Renault',name:'Renault Sandero Stepway',year:2015,price:15300000,mileage:null,type:'Usado',fuel:'A confirmar'},
+  {id:3,brand:'Ford',name:'Ford Fiesta SE',year:2017,price:17000000,mileage:null,type:'Usado',fuel:'A confirmar'},
+  {id:4,brand:'Ford',name:'Ford Ranger',year:2023,price:60000000,mileage:null,type:'Usado',fuel:'A confirmar'},
+  {id:5,brand:'Audi',name:'Audi',year:2011,price:19500000,mileage:null,type:'Usado',fuel:'A confirmar'},
+  {id:6,brand:'Ford',name:'Ford Ka',year:2017,price:14500000,mileage:null,type:'Usado',fuel:'A confirmar'},
 ]
-const imageFor = (id: number) => `/vehiculos/ejemplo-${id}.webp`
-const km = (n: number) => `${new Intl.NumberFormat('es-AR').format(n)} km`
+const price = (n: number) => `${new Intl.NumberFormat('es-AR').format(n)}`
+const mileage = (n: number | null) => n === null ? 'A confirmar' : `${new Intl.NumberFormat('es-AR').format(n)} km`
 type Filters = { type: string; brand: string; year: string }
 const empty: Filters = {type:'Todos', brand:'', year:''}
 
@@ -43,8 +41,8 @@ export function Catalog() {
         </aside>
         <div className="catalog-results"><div className="results-bar"><strong aria-live="polite">{results.length} {results.length===1?'vehículo encontrado':'vehículos encontrados'}</strong><label>Ordenar por: <select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Más recientes</option><option value="oldest">Más antiguos</option></select></label></div>
           {results.length ? <div className="vehicle-grid">{results.map(v=><article className="vehicle-card" key={v.id}>
-            <img src={imageFor(v.id)} alt={`Vehículo ${v.name}`} loading="lazy" width="288" height="135"/>
-            <div className="vehicle-body"><h3>{v.name}</h3><div className="vehicle-specs"><span><CalendarDays size={15}/>{v.year}</span><span><Gauge size={15}/>{km(v.mileage)}</span><span><Fuel size={15}/>{v.fuel}</span></div><a className="details-link" href={`#vehiculo/${v.id}`}>Ver detalles <ArrowRight size={16}/></a></div>
+            <div className="vehicle-image-placeholder" aria-hidden="true"><CarFront size={48}/></div>
+            <div className="vehicle-body"><h3>{v.name}</h3><p className="vehicle-price">{price(v.price)}</p><div className="vehicle-specs"><span><CalendarDays size={15}/>{v.year}</span><span><Gauge size={15}/>{mileage(v.mileage)}</span><span><Fuel size={15}/>{v.fuel}</span></div><a className="details-link" href={`#vehiculo/${v.id}`}>Ver detalles <ArrowRight size={16}/></a></div>
           </article>)}</div> : <div className="empty-results"><h2>No encontramos vehículos</h2><p>Probá con otros filtros para ver más opciones.</p><button type="button" onClick={()=>{setDraft(empty);setFilters(empty)}}>Limpiar filtros</button></div>}
         </div>
       </div>
@@ -54,5 +52,5 @@ export function Catalog() {
 export function VehicleDetail({id}:{id:string}) {
   const vehicle=vehicles.find(v=>String(v.id)===id)
   if(!vehicle) return <section className="detail-page"><h1>Vehículo no encontrado</h1><a className="back-link" href="#catalogo">Volver al catálogo</a></section>
-  return <section className="detail-page"><div className="detail-wrap"><a className="back-link" href="#catalogo"><ArrowLeft size={18}/> Volver al catálogo</a><div className="detail-grid"><div><img className="detail-image" src={imageFor(vehicle.id)} alt={`Vehículo ${vehicle.name}`}/></div><div className="detail-info"><p className="detail-kicker">DETALLE DEL VEHÍCULO</p><h1>{vehicle.name}</h1><p>Consultanos por disponibilidad y características.</p><dl><div><dt>Año</dt><dd>{vehicle.year}</dd></div><div><dt>Kilometraje</dt><dd>{km(vehicle.mileage)}</dd></div><div><dt>Combustible</dt><dd>{vehicle.fuel}</dd></div><div><dt>Condición</dt><dd>{vehicle.type}</dd></div></dl><a className="detail-contact" href="https://www.instagram.com/laesquina.automotores/" target="_blank" rel="noreferrer">Consultar por Instagram</a></div></div></div></section>
+  return <section className="detail-page"><div className="detail-wrap"><a className="back-link" href="#catalogo"><ArrowLeft size={18}/> Volver al catálogo</a><div className="detail-grid"><div><div className="detail-image-placeholder" aria-hidden="true"><CarFront size={76}/></div></div><div className="detail-info"><p className="detail-kicker">DETALLE DEL VEHÍCULO</p><h1>{vehicle.name}</h1><p>Consultanos por disponibilidad y características.</p><dl><div><dt>Precio</dt><dd>{price(vehicle.price)}</dd></div><div><dt>Año</dt><dd>{vehicle.year}</dd></div><div><dt>Kilometraje</dt><dd>{mileage(vehicle.mileage)}</dd></div><div><dt>Combustible</dt><dd>{vehicle.fuel}</dd></div><div><dt>Condición</dt><dd>{vehicle.type}</dd></div></dl><a className="detail-contact" href={"https://wa.me/5493364634918?text="+encodeURIComponent("Hola, quiero consultar por el "+vehicle.name+" "+vehicle.year+".")} target="_blank" rel="noreferrer">Consultar por WhatsApp</a></div></div></div></section>
 }
