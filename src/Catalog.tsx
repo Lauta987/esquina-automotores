@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, CalendarDays, CarFront, Fuel, Gauge, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, CarFront, Gauge, SlidersHorizontal } from 'lucide-react'
 import './Catalog.css'
 
 type Vehicle = { id: number; brand: string; name: string; year: number; price: number; mileage: number | null; type: 'Usado'; fuel: string; images?: string[] }
@@ -23,7 +23,6 @@ export function Catalog() {
   const [filtersOpen,setFiltersOpen] = useState(false)
   const results = useMemo(() => vehicles.filter(v => (filters.type === 'Todos' || v.type === filters.type) && (!filters.brand || v.brand === filters.brand) && (!filters.yearMin || v.year >= Number(filters.yearMin)) && (!filters.yearMax || v.year <= Number(filters.yearMax)) && (!filters.mileageMin || (v.mileage !== null && v.mileage >= Number(filters.mileageMin))) && (!filters.mileageMax || (v.mileage !== null && v.mileage <= Number(filters.mileageMax)))).sort((a,b) => sort === 'oldest' ? a.year-b.year : b.year-a.year), [filters,sort])
   const brands = [...new Set(vehicles.map(v=>v.brand))].sort()
-  const years = [...new Set(vehicles.map(v=>v.year))].sort((a,b)=>b-a)
   return <section className="catalog-page" aria-labelledby="catalog-title">
     <div className="catalog-wrap">
       <header className="catalog-banner">
