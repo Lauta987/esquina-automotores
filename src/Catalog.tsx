@@ -11,7 +11,7 @@ const vehicles: Vehicle[] = [
   {id:5,brand:'Audi',name:'Audi',year:2011,price:19500000,mileage:null,type:'Usado',fuel:'A confirmar'},
   {id:6,brand:'Ford',name:'Ford Ka',year:2017,price:14500000,mileage:null,type:'Usado',fuel:'A confirmar'},
 ]
-const price = (n: number) => `${new Intl.NumberFormat('es-AR').format(n)}`
+const price = (n: number) => `$${new Intl.NumberFormat('es-AR').format(n)}`
 const mileage = (n: number | null) => n === null ? 'A confirmar' : `${new Intl.NumberFormat('es-AR').format(n)} km`
 type Filters = { type: string; brand: string; year: string }
 const empty: Filters = {type:'Todos', brand:'', year:''}
