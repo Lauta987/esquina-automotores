@@ -13,36 +13,40 @@ const vehicles: Vehicle[] = [
 ]
 const price = (n: number) => `$${new Intl.NumberFormat('es-AR').format(n)}`
 const mileage = (n: number | null) => n === null ? 'A confirmar' : `${new Intl.NumberFormat('es-AR').format(n)} km`
-type Filters = { type: string; brand: string; year: string }
-const empty: Filters = {type:'Todos', brand:'', year:''}
+type Filters = { type: string; brand: string; yearMin: string; yearMax: string; mileageMin: string; mileageMax: string }
+const empty: Filters = {type:'Todos', brand:'', yearMin:'', yearMax:'', mileageMin:'', mileageMax:''}
 
 export function Catalog() {
   const [draft,setDraft] = useState<Filters>(empty)
   const [filters,setFilters] = useState<Filters>(empty)
   const [sort,setSort] = useState('recent')
   const [filtersOpen,setFiltersOpen] = useState(false)
-  const results = useMemo(() => vehicles.filter(v => (filters.type === 'Todos' || v.type === filters.type) && (!filters.brand || v.brand === filters.brand) && (!filters.year || String(v.year) === filters.year)).sort((a,b) => sort === 'oldest' ? a.year-b.year : b.year-a.year), [filters,sort])
+  const results = useMemo(() => vehicles.filter(v => (filters.type === 'Todos' || v.type === filters.type) && (!filters.brand || v.brand === filters.brand) && (!filters.yearMin || v.year >= Number(filters.yearMin)) && (!filters.yearMax || v.year <= Number(filters.yearMax)) && (!filters.mileageMin || (v.mileage !== null && v.mileage >= Number(filters.mileageMin))) && (!filters.mileageMax || (v.mileage !== null && v.mileage <= Number(filters.mileageMax)))).sort((a,b) => sort === 'oldest' ? a.year-b.year : b.year-a.year), [filters,sort])
   const brands = [...new Set(vehicles.map(v=>v.brand))].sort()
   const years = [...new Set(vehicles.map(v=>v.year))].sort((a,b)=>b-a)
   return <section className="catalog-page" aria-labelledby="catalog-title">
     <div className="catalog-wrap">
-      <div className="catalog-heading"><div><p>NUESTROS VEHÍCULOS</p><h1 id="catalog-title">Catálogo de vehículos</h1><span>Encontrá el auto que se adapta a tus necesidades.</span></div></div>
-      <button className="filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="catalog-filters" onClick={()=>setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={20}/> {filtersOpen?'Ocultar filtros':'Filtrar vehículos'}</button>
+      <header className="catalog-banner">
+        <div className="catalog-banner-copy"><p>CATÁLOGO OFICIAL</p><h1 id="catalog-title">NUESTROS <em>VEHÍCULOS</em></h1><span>Autos seleccionados, con la confianza de La Esquina Automotores.</span></div>
+        <span className="catalog-banner-stripe" aria-hidden="true"/>
+      </header>
+      <button className="filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="catalog-filters" onClick={()=>setFiltersOpen(!filtersOpen)}><SlidersHorizontal size={18}/> {filtersOpen?'Ocultar filtros':'Filtrar vehículos'}</button>
       <div className="catalog-layout">
         <aside className={`filter-panel ${filtersOpen?'filter-open':''}`} id="catalog-filters">
           <h2><SlidersHorizontal aria-hidden="true"/> Filtrar vehículos</h2>
           <form onSubmit={e=>{e.preventDefault();setFilters({...draft});setFiltersOpen(false)}}>
             <fieldset><legend>Tipo</legend>{['Todos','0 km','Usado'].map(type=><label className="radio-row" key={type}><input type="radio" name="tipo" checked={draft.type===type} onChange={()=>setDraft({...draft,type})}/><span>{type==='Usado'?'Usados':type}</span></label>)}</fieldset>
             <label className="filter-label" htmlFor="marca">Marca</label><select id="marca" value={draft.brand} onChange={e=>setDraft({...draft,brand:e.target.value})}><option value="">Todas las marcas</option>{brands.map(b=><option key={b}>{b}</option>)}</select>
-            <label className="filter-label" htmlFor="ano">Año</label><select id="ano" value={draft.year} onChange={e=>setDraft({...draft,year:e.target.value})}><option value="">Todos los años</option>{years.map(y=><option key={y} value={y}>{y}</option>)}</select>
-            <button className="apply-filters" type="submit"><SlidersHorizontal size={19}/> Aplicar filtros</button>
+            <div className="range-filter"><span className="filter-label">Año</span><div className="range-fields"><label><span className="sr-only">Año desde</span><input aria-label="Año desde" inputMode="numeric" type="number" placeholder="Desde" value={draft.yearMin} onChange={e=>setDraft({...draft,yearMin:e.target.value})}/></label><label><span className="sr-only">Año hasta</span><input aria-label="Año hasta" inputMode="numeric" type="number" placeholder="Hasta" value={draft.yearMax} onChange={e=>setDraft({...draft,yearMax:e.target.value})}/></label></div></div>
+            <div className="range-filter"><span className="filter-label">Kilometraje</span><div className="range-fields"><label><span className="sr-only">Kilometraje mínimo</span><input aria-label="Kilometraje mínimo" inputMode="numeric" type="number" placeholder="Mínimo" value={draft.mileageMin} onChange={e=>setDraft({...draft,mileageMin:e.target.value})}/></label><label><span className="sr-only">Kilometraje máximo</span><input aria-label="Kilometraje máximo" inputMode="numeric" type="number" placeholder="Máximo" value={draft.mileageMax} onChange={e=>setDraft({...draft,mileageMax:e.target.value})}/></label></div></div>
+            <button className="apply-filters" type="submit"><SlidersHorizontal size={17}/> Aplicar filtros</button>
             <button className="clear-filters" type="button" onClick={()=>{setDraft(empty);setFilters(empty)}}>Limpiar filtros</button>
           </form>
         </aside>
-        <div className="catalog-results"><div className="results-bar"><strong aria-live="polite">{results.length} {results.length===1?'vehículo encontrado':'vehículos encontrados'}</strong><label>Ordenar por: <select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Más recientes</option><option value="oldest">Más antiguos</option></select></label></div>
+        <div className="catalog-results"><div className="results-bar"><strong aria-live="polite"><CarFront size={20}/>{results.length} {results.length===1?'vehículo encontrado':'vehículos encontrados'}</strong><label>Ordenar por: <select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Más recientes</option><option value="oldest">Más antiguos</option></select></label></div>
           {results.length ? <div className="vehicle-grid">{results.map(v=><article className="vehicle-card" key={v.id}>
             {v.images?.[0] ? <img src={v.images[0]} alt={`${v.name} ${v.year}`} loading="lazy"/> : <div className="vehicle-image-placeholder" aria-hidden="true"><CarFront size={48}/></div>}
-            <div className="vehicle-body"><h3>{v.name}</h3><p className="vehicle-price">{price(v.price)}</p><div className="vehicle-specs"><span><CalendarDays size={15}/>{v.year}</span><span><Gauge size={15}/>{mileage(v.mileage)}</span><span><Fuel size={15}/>{v.fuel}</span></div><a className="details-link" href={`#vehiculo/${v.id}`}>Ver detalles <ArrowRight size={16}/></a></div>
+            <div className="vehicle-body"><h3>{v.name}</h3><p className="vehicle-price">{price(v.price)}</p><div className="vehicle-specs"><span><CalendarDays size={15}/>{v.year}</span><span><Gauge size={15}/>{mileage(v.mileage)}</span></div><a className="details-link" href={`#vehiculo/${v.id}`}>Ver detalles <ArrowRight size={16}/></a></div>
           </article>)}</div> : <div className="empty-results"><h2>No encontramos vehículos</h2><p>Probá con otros filtros para ver más opciones.</p><button type="button" onClick={()=>{setDraft(empty);setFilters(empty)}}>Limpiar filtros</button></div>}
         </div>
       </div>
