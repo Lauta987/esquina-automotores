@@ -29,7 +29,7 @@
 .filter-panel legend,.filter-panel .filter-label{font-size:13px;color:#fff;margin-bottom:4px}
 .radio-row{gap:7px;margin:3px 0;font-size:12px;line-height:1.15}
 .radio-row input{width:14px;height:14px;margin:0;accent-color:#ffdc00}
-.filter-panel select,.filter-panel input{width:100%;min-width:0;border:1px solid #c9c9c9;background:#f7f7f7;color:#171717;border-radius:7px;padding:7px 8px;font-size:12px}
+.filter-panel select,.filter-panel input[type="number"]{width:100%;min-width:0;border:1px solid #c9c9c9;background:#f7f7f7;color:#171717;border-radius:7px;padding:7px 8px;font-size:12px}
 .filter-panel .filter-label{display:block;margin-top:9px}
 .range-filter{margin-top:9px}
 .range-filter .filter-label{display:block;margin:0 0 4px}
@@ -65,3 +65,5 @@
 
 @media(min-width:761px){.vehicle-card>img,.vehicle-card>.vehicle-image-placeholder{aspect-ratio:4/5}}
 @media(max-width:760px){.vehicle-card>img,.vehicle-card>.vehicle-image-placeholder{aspect-ratio:4/5}}
+
+.filter-panel .radio-row{display:flex;align-items:center;justify-content:flex-start;gap:7px;white-space:nowrap}.filter-panel .radio-row input[type="radio"]{flex:0 0 14px;width:14px;height:14px;margin:0;padding:0}.filter-panel .radio-row span{white-space:nowrap}
