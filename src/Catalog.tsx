@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, CalendarDays, CarFront, Fuel, Gauge, SlidersHorizontal } from 'lucide-react'
 import './Catalog.css'
 
-type Vehicle = { id: number; brand: string; name: string; year: number; price: number; mileage: number | null; type: 'Usado'; fuel: string }
+type Vehicle = { id: number; brand: string; name: string; year: number; price: number; mileage: number | null; type: 'Usado'; fuel: string; images?: string[] }
 const vehicles: Vehicle[] = [
-  {id:1,brand:'Citroën',name:'Citroën C3 Picasso',year:2014,price:12300000,mileage:null,type:'Usado',fuel:'A confirmar'},
-  {id:2,brand:'Renault',name:'Renault Sandero Stepway',year:2015,price:15300000,mileage:null,type:'Usado',fuel:'A confirmar'},
+  {id:1,brand:'Citroën',name:'Citroën C3 Picasso',year:2014,price:12300000,mileage:106000,type:'Usado',fuel:'A confirmar',images:['/vehicles/c3-picasso-2014-1.webp','/vehicles/c3-picasso-2014-2.webp','/vehicles/c3-picasso-2014-3.webp','/vehicles/c3-picasso-2014-4.webp','/vehicles/c3-picasso-2014-5.webp']},
+  {id:2,brand:'Renault',name:'Renault Sandero Stepway Dynamique',year:2016,price:15300000,mileage:140000,type:'Usado',fuel:'A confirmar',images:['/vehicles/sandero-stepway-dynamique-2016-1.webp','/vehicles/sandero-stepway-dynamique-2016-2.webp','/vehicles/sandero-stepway-dynamique-2016-3.webp','/vehicles/sandero-stepway-dynamique-2016-4.webp']},
   {id:3,brand:'Ford',name:'Ford Fiesta SE',year:2017,price:17000000,mileage:null,type:'Usado',fuel:'A confirmar'},
   {id:4,brand:'Ford',name:'Ford Ranger',year:2023,price:60000000,mileage:null,type:'Usado',fuel:'A confirmar'},
   {id:5,brand:'Audi',name:'Audi',year:2011,price:19500000,mileage:null,type:'Usado',fuel:'A confirmar'},
@@ -41,7 +41,7 @@ export function Catalog() {
         </aside>
         <div className="catalog-results"><div className="results-bar"><strong aria-live="polite">{results.length} {results.length===1?'vehículo encontrado':'vehículos encontrados'}</strong><label>Ordenar por: <select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Más recientes</option><option value="oldest">Más antiguos</option></select></label></div>
           {results.length ? <div className="vehicle-grid">{results.map(v=><article className="vehicle-card" key={v.id}>
-            <div className="vehicle-image-placeholder" aria-hidden="true"><CarFront size={48}/></div>
+            {v.images?.[0] ? <img src={v.images[0]} alt={`${v.name} ${v.year}`} loading="lazy"/> : <div className="vehicle-image-placeholder" aria-hidden="true"><CarFront size={48}/></div>}
             <div className="vehicle-body"><h3>{v.name}</h3><p className="vehicle-price">{price(v.price)}</p><div className="vehicle-specs"><span><CalendarDays size={15}/>{v.year}</span><span><Gauge size={15}/>{mileage(v.mileage)}</span><span><Fuel size={15}/>{v.fuel}</span></div><a className="details-link" href={`#vehiculo/${v.id}`}>Ver detalles <ArrowRight size={16}/></a></div>
           </article>)}</div> : <div className="empty-results"><h2>No encontramos vehículos</h2><p>Probá con otros filtros para ver más opciones.</p><button type="button" onClick={()=>{setDraft(empty);setFilters(empty)}}>Limpiar filtros</button></div>}
         </div>
@@ -51,6 +51,7 @@ export function Catalog() {
 }
 export function VehicleDetail({id}:{id:string}) {
   const vehicle=vehicles.find(v=>String(v.id)===id)
+  const [activeImage,setActiveImage]=useState(0)
   if(!vehicle) return <section className="detail-page"><h1>Vehículo no encontrado</h1><a className="back-link" href="#catalogo">Volver al catálogo</a></section>
-  return <section className="detail-page"><div className="detail-wrap"><a className="back-link" href="#catalogo"><ArrowLeft size={18}/> Volver al catálogo</a><div className="detail-grid"><div><div className="detail-image-placeholder" aria-hidden="true"><CarFront size={76}/></div></div><div className="detail-info"><p className="detail-kicker">DETALLE DEL VEHÍCULO</p><h1>{vehicle.name}</h1><p>Consultanos por disponibilidad y características.</p><dl><div><dt>Precio</dt><dd>{price(vehicle.price)}</dd></div><div><dt>Año</dt><dd>{vehicle.year}</dd></div><div><dt>Kilometraje</dt><dd>{mileage(vehicle.mileage)}</dd></div><div><dt>Combustible</dt><dd>{vehicle.fuel}</dd></div><div><dt>Condición</dt><dd>{vehicle.type}</dd></div></dl><a className="detail-contact" href={"https://wa.me/5493364634918?text="+encodeURIComponent("Hola, quiero consultar por el "+vehicle.name+" "+vehicle.year+".")} target="_blank" rel="noreferrer">Consultar por WhatsApp</a></div></div></div></section>
+  return <section className="detail-page"><div className="detail-wrap"><a className="back-link" href="#catalogo"><ArrowLeft size={18}/> Volver al catálogo</a><div className="detail-grid"><div>{vehicle.images?.length ? <div className="detail-gallery"><img className="detail-image" src={vehicle.images[Math.min(activeImage,vehicle.images.length-1)]} alt={`${vehicle.name} ${vehicle.year}`} /><div className="detail-thumbnails">{vehicle.images.map((src,index)=><button type="button" className={index===activeImage?"active":""} key={src} onClick={()=>setActiveImage(index)} aria-label={`Ver foto ${index+1}`}><img src={src} alt="" loading="lazy"/></button>)}</div></div> : <div className="detail-image-placeholder" aria-hidden="true"><CarFront size={76}/></div>}</div><div className="detail-info"><p className="detail-kicker">DETALLE DEL VEHÍCULO</p><h1>{vehicle.name}</h1><p>Consultanos por disponibilidad y características.</p><dl><div><dt>Precio</dt><dd>{price(vehicle.price)}</dd></div><div><dt>Año</dt><dd>{vehicle.year}</dd></div><div><dt>Kilometraje</dt><dd>{mileage(vehicle.mileage)}</dd></div><div><dt>Combustible</dt><dd>{vehicle.fuel}</dd></div><div><dt>Condición</dt><dd>{vehicle.type}</dd></div></dl><a className="detail-contact" href={"https://wa.me/5493364634918?text="+encodeURIComponent("Hola, quiero consultar por el "+vehicle.name+" "+vehicle.year+".")} target="_blank" rel="noreferrer">Consultar por WhatsApp</a></div></div></div></section>
 }
