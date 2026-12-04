@@ -8,7 +8,7 @@ const vehicles: Vehicle[] = [
   {id:2,brand:'Renault',name:'Renault Sandero Stepway Dynamique',year:2016,price:15300000,mileage:140000,type:'Usado',fuel:'A confirmar',images:['/vehicles/sandero-stepway-dynamique-2016-1.webp','/vehicles/sandero-stepway-dynamique-2016-2.webp','/vehicles/sandero-stepway-dynamique-2016-3.webp','/vehicles/sandero-stepway-dynamique-2016-4.webp']},
   {id:3,brand:'Ford',name:'Ford Fiesta SE',year:2017,price:17000000,mileage:null,type:'Usado',fuel:'A confirmar'},
   {id:4,brand:'Ford',name:'Ford Ranger',year:2023,price:60000000,mileage:null,type:'Usado',fuel:'A confirmar'},
-  {id:5,brand:'Audi',name:'Audi',year:2011,price:19500000,mileage:null,type:'Usado',fuel:'A confirmar'},
+  {id:5,brand:'Audi',name:'Audi A3 1.4 TFSI Turbo',year:2011,price:19500000,mileage:190000,type:'Usado',fuel:'A confirmar',images:['/vehicles/audi-a3-14-tfsi-turbo-2011-1.webp','/vehicles/audi-a3-14-tfsi-turbo-2011-2.webp','/vehicles/audi-a3-14-tfsi-turbo-2011-3.webp','/vehicles/audi-a3-14-tfsi-turbo-2011-4.webp','/vehicles/audi-a3-14-tfsi-turbo-2011-5.webp']},
   {id:6,brand:'Ford',name:'Ford Ka S',year:2017,price:14500000,mileage:130000,type:'Usado',fuel:'A confirmar',images:['/vehicles/ford-ka-s-2017-1.webp','/vehicles/ford-ka-s-2017-2.webp','/vehicles/ford-ka-s-2017-3.webp','/vehicles/ford-ka-s-2017-4.webp','/vehicles/ford-ka-s-2017-5.webp']},
 ]
 const price = (n: number) => `$${new Intl.NumberFormat('es-AR').format(n)}`
