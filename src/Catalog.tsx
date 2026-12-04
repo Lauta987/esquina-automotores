@@ -9,7 +9,7 @@ const vehicles: Vehicle[] = [
   {id:3,brand:'Ford',name:'Ford Fiesta SE',year:2017,price:17000000,mileage:null,type:'Usado',fuel:'A confirmar'},
   {id:4,brand:'Ford',name:'Ford Ranger',year:2023,price:60000000,mileage:null,type:'Usado',fuel:'A confirmar'},
   {id:5,brand:'Audi',name:'Audi',year:2011,price:19500000,mileage:null,type:'Usado',fuel:'A confirmar'},
-  {id:6,brand:'Ford',name:'Ford Ka',year:2017,price:14500000,mileage:null,type:'Usado',fuel:'A confirmar'},
+  {id:6,brand:'Ford',name:'Ford Ka S',year:2017,price:14500000,mileage:130000,type:'Usado',fuel:'A confirmar',images:['/vehicles/ford-ka-s-2017-1.webp','/vehicles/ford-ka-s-2017-2.webp','/vehicles/ford-ka-s-2017-3.webp','/vehicles/ford-ka-s-2017-4.webp','/vehicles/ford-ka-s-2017-5.webp']},
 ]
 const price = (n: number) => `$${new Intl.NumberFormat('es-AR').format(n)}`
 const mileage = (n: number | null) => n === null ? 'A confirmar' : `${new Intl.NumberFormat('es-AR').format(n)} km`
