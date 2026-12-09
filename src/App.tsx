@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Catalog, VehicleDetail } from './Catalog'
 import { Services, Contact } from './InfoPages'
 import { ArrowRight, Menu, MessageCircle, X } from 'lucide-react'
+import { LegalPage } from './Legal'
 import './App.css'
 
 const links = [
@@ -16,20 +17,21 @@ function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [activeSection, setActiveSection] = useState('inicio')
   const detailActive = hash.startsWith('#vehiculo/')
+  const legalActive = hash === '#privacidad' || hash === '#terminos'
   useEffect(() => {
     const onHashChange = () => setHash(window.location.hash)
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
   useEffect(() => {
-    if (detailActive) { window.scrollTo(0, 0); return }
+    if (detailActive || legalActive) { window.scrollTo(0, 0); return }
     const section = hash.slice(1)
     if (['inicio', 'catalogo', 'servicios', 'contacto'].includes(section)) {
       requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView())
     }
-  }, [hash, detailActive])
+  }, [hash, detailActive, legalActive])
   useEffect(() => {
-    if (detailActive) return
+    if (detailActive || legalActive) return
     const onScroll = () => {
       const sections = ['inicio', 'catalogo', 'servicios', 'contacto']
       const current = sections.filter(id => {
@@ -41,7 +43,7 @@ function App() {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [detailActive])
+  }, [detailActive, legalActive])
 
   return (
     <div className="site" id="inicio">
@@ -64,7 +66,7 @@ function App() {
         </nav>
       </header>
       <main id="contenido">
-        {detailActive ? <VehicleDetail id={hash.split('/')[1]} /> : <><section className="hero" aria-labelledby="hero-title">
+        {detailActive ? <VehicleDetail id={hash.split('/')[1]} /> : legalActive ? <LegalPage page={hash.slice(1) as 'privacidad' | 'terminos'} /> : <><section className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
             <p className="eyebrow">COMPRA <span>·</span> VENTA</p>
             <h1 id="hero-title">El auto que buscás,<br />encontralo en <br /><em>La Esquina.</em></h1>
@@ -77,6 +79,14 @@ function App() {
         <div id="contacto"><Contact /></div></>}
 
       </main>
+      <footer className="site-footer">
+        <span>© {new Date().getFullYear()} La Esquina Automotores</span>
+        <span className="footer-credit">Sitio web desarrollado por <a href="https://innovadev.com.ar/" target="_blank" rel="noreferrer">INNOVA</a></span>
+        <nav aria-label="Información legal">
+          <a href="#privacidad">Política de privacidad</a>
+          <a href="#terminos">Términos y condiciones</a>
+        </nav>
+      </footer>
       <a className="floating-contact" href="https://wa.me/5493364634918" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp" title="Escribinos por WhatsApp">
         <MessageCircle aria-hidden="true" size={27} />
       </a>
