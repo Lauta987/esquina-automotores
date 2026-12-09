@@ -81,7 +81,7 @@ function App() {
       </main>
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} La Esquina Automotores</span>
-        <span className="footer-credit">Sitio web desarrollado por <a href="https://innovadev.com.ar/" target="_blank" rel="noreferrer">INNOVA</a></span>
+        <span className="footer-credit">Sitio web desarrollado por <a className="footer-credit-link" href="https://innovadev.com.ar/" target="_blank" rel="noreferrer">INNOVA<img src="/innova-mark.png" alt="" width="18" height="18" /></a></span>
         <nav aria-label="Información legal">
           <a href="#privacidad">Política de privacidad</a>
           <a href="#terminos">Términos y condiciones</a>
